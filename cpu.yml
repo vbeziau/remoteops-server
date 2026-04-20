@@ -1,0 +1,11 @@
+- name: CPU status
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Get CPU load
+      shell: top -bn1 | head -5
+      register: result
+
+    - debug:
+        msg: "{{ result.stdout }}"
+

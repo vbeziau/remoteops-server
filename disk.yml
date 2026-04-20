@@ -1,0 +1,11 @@
+- name: Disk usage
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Get disk usage
+      command: df -h
+      register: result
+
+    - debug:
+        msg: "{{ result.stdout }}"
+

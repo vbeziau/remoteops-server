@@ -1,0 +1,11 @@
+- name: Server status
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Get uptime
+      command: uptime
+      register: result
+
+    - debug:
+        msg: "{{ result.stdout }}"
+

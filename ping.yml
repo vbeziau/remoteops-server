@@ -1,0 +1,7 @@
+- name: Ping test
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Test ping
+      ansible.builtin.ping:
+

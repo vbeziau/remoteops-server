@@ -1,0 +1,11 @@
+- name: Memory usage
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Get memory
+      command: free -h
+      register: result
+
+    - debug:
+        msg: "{{ result.stdout }}"
+
